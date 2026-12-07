@@ -1,0 +1,20 @@
+{
+  "s_cycle_tone": {
+    "cat": "vehicle",
+    "order": 1,
+    "ctx": "vlua",
+    "onDown": "if sirenToneCycle then sirenToneCycle.cycle() end",
+    "isBasic": true,
+    "title": "Cycle siren tone",
+    "desc": "Improved Siren Mod: off, Wail, Yelp, Phaser, Wail..."
+  },
+  "s_rumbler_mode": {
+    "cat": "vehicle",
+    "order": 1,
+    "ctx": "vlua",
+    "onDown": "if sirenToneCycle then sirenToneCycle.rumblerToggle() end",
+    "isBasic": true,
+    "title": "Rumbler on/off",
+    "desc": "Switch Wail, Yelp and Phaser to their Whelen Cencom rumbler versions and back"
+  }
+}

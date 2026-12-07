@@ -1,0 +1,80 @@
+{
+  "trafficStopsInitiate": {
+    "cat": "general",
+    "ctx": "tlua",
+    "onDown": "if trafficStops then trafficStops.initiateStop() end",
+    "title": "Traffic Stops: Initiate stop",
+    "desc": "Pull over the AI vehicle in front of you. Your lightbar must be on."
+  },
+  "trafficStopsEnd": {
+    "cat": "general",
+    "ctx": "tlua",
+    "onDown": "if trafficStops then trafficStops.releaseVehicle() end",
+    "title": "Traffic Stops: Release / cancel stop",
+    "desc": "Ends the current traffic stop and lets the vehicle drive away"
+  },
+  "trafficStopsRadio": {
+    "cat": "general",
+    "ctx": "tlua",
+    "onDown": "if trafficStopsDispatch then trafficStopsDispatch.radioDown() end",
+    "onUp": "if trafficStopsDispatch then trafficStopsDispatch.radioUp() end",
+    "title": "Traffic Stops: Radio push-to-talk",
+    "desc": "Hold to talk to dispatch. The dispatch helper must be running."
+  },
+  "trafficStopsChatter": {
+    "cat": "general",
+    "ctx": "tlua",
+    "onDown": "if trafficStopsDispatch then trafficStopsDispatch.toggleChatter() end",
+    "title": "Traffic Stops: Radio chatter on / off",
+    "desc": "Toggles routine status checks and lookouts from other police units"
+  },
+  "trafficStopsStreets": {
+    "cat": "general",
+    "ctx": "tlua",
+    "onDown": "if trafficStopsStreets then trafficStopsStreets.toggle() end",
+    "title": "Traffic Stops: Street names on / off",
+    "desc": "Shows or hides the street name display"
+  },
+  "trafficStopsAlpr": {
+    "cat": "general",
+    "ctx": "tlua",
+    "onDown": "if trafficStopsAlpr then trafficStopsAlpr.toggle() end",
+    "title": "Traffic Stops: ALPR on / off",
+    "desc": "Turns the automatic license plate reader on or off"
+  },
+  "trafficStopsGps": {
+    "cat": "general",
+    "ctx": "tlua",
+    "onDown": "if trafficStopsStreets then trafficStopsStreets.toggleGps() end",
+    "title": "Traffic Stops: GPS to last radio location",
+    "desc": "Routes you to the unit or call last heard on the radio. Press again to cancel."
+  },
+  "trafficStopsDraw": {
+    "cat": "general",
+    "ctx": "tlua",
+    "onDown": "if trafficStopsWeapons then trafficStopsWeapons.toggleDrawn() end",
+    "title": "Traffic Stops: Draw / holster pistol",
+    "desc": "Shows or hides the crosshair. The pistol only fires when drawn."
+  },
+  "trafficStopsFire": {
+    "cat": "general",
+    "ctx": "tlua",
+    "onDown": "if trafficStopsWeapons then trafficStopsWeapons.fire() end",
+    "title": "Traffic Stops: Fire pistol",
+    "desc": "Fires at the mouse cursor, or the center of the screen when on foot"
+  },
+  "trafficStopsSpikes": {
+    "cat": "general",
+    "ctx": "tlua",
+    "onDown": "if trafficStopsWeapons then trafficStopsWeapons.toggleStrip() end",
+    "title": "Traffic Stops: Spike strip",
+    "desc": "Drops a spike strip behind you, or picks up one nearby"
+  },
+  "trafficStopsMenu": {
+    "cat": "general",
+    "ctx": "tlua",
+    "onDown": "if trafficStops then trafficStops.toggleMenu() end",
+    "title": "Traffic Stops: Show / hide stop menu",
+    "desc": "Toggles the traffic stop window"
+  }
+}

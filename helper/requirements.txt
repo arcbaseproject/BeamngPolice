@@ -1,0 +1,6 @@
+google-genai>=3.7,<4
+httpx2>=2.18,<3
+numpy>=2
+piper-tts>=1.9,<2
+pydantic>=2,<3
+sounddevice
