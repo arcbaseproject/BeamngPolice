@@ -1,5 +1,8 @@
 * text=auto
 *.sh text eol=lf
+*.sha256 text eol=lf
 *.bat text eol=crlf
+# downloaded straight from GitHub, so it is stored with Windows line endings
+/install.bat -text
 *.wav binary
 *.zip binary
