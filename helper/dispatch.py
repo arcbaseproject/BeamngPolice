@@ -50,6 +50,7 @@ SOUNDS = HERE / "sounds"
 SOUND_VOLUME = 0.6  # push-to-talk beeps, 0 to 1
 RADIO_MAX_AGE = 15  # seconds; older unit radio lines are skipped
 MAX_RECORD_SECONDS = 20
+GAME_TIMEOUT = 4  # seconds without the game's once-a-second ping before the radio goes quiet
 HISTORY_MESSAGES = 6
 RADIO_BAND = (350, 2800)  # Hz
 RADIO_DRIVE = 4  # more sounds louder and more distorted
@@ -300,6 +301,10 @@ class Dispatcher:
         self.voice(DISPATCH_VOICE)
         self.history = []
         self.client = None
+        self.last_ping = None
+
+    def game_closed(self):
+        return self.last_ping is not None and time.monotonic() - self.last_ping > GAME_TIMEOUT
 
     def connect(self):
         key = os.environ.get("GEMINI_API_KEY")
@@ -363,6 +368,8 @@ class Dispatcher:
             self.synthesize(text, path, speaker)
             while self.hold():
                 time.sleep(0.1)
+            if self.game_closed():
+                return
             self.playback = play(path)
             self.playback.wait()
             self.playback = None
@@ -474,10 +481,16 @@ def worker(dispatcher, jobs, send):
     while True:
         kind, data, state, addr = jobs.get()
         try:
+            if dispatcher.game_closed():
+                if kind == "audio":
+                    data.unlink(missing_ok=True)
+                continue
             if kind == "radio":
                 if time.monotonic() - state > RADIO_MAX_AGE:
                     continue
                 for speaker, text in unit_exchange(data):
+                    if dispatcher.game_closed():
+                        break
                     name = "Dispatch" if speaker == "dispatch" else speaker
                     print(f"{name}: {text}", flush=True)
                     send(addr, text=f"{name}: {text}")
@@ -506,6 +519,14 @@ def worker(dispatcher, jobs, send):
             send(addr, text=describe_error(error))
 
 
+def watch_game(dispatcher):
+    """Cut off the radio when the game closes."""
+    while True:
+        time.sleep(0.5)
+        if dispatcher.game_closed():
+            dispatcher.interrupt()
+
+
 def serve(dispatcher):
     sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     sock.bind(ADDRESS)
@@ -517,6 +538,7 @@ def serve(dispatcher):
 
     recorder = PipeWireRecorder() if PIPEWIRE else SoundDeviceRecorder()
     dispatcher.hold = recorder.active
+    threading.Thread(target=watch_game, args=(dispatcher,), daemon=True).start()
     threading.Thread(target=worker, args=(dispatcher, jobs, send), daemon=True).start()
     print("Dispatch is on the air. Hold your radio key in BeamNG to talk. Ctrl+C to quit.", flush=True)
     try:
@@ -528,7 +550,9 @@ def serve(dispatcher):
             try:
                 data = json.loads(packet)
                 kind = data.get("type")
-                if kind == "ptt_down":
+                if kind == "ping":
+                    dispatcher.last_ping = time.monotonic()
+                elif kind == "ptt_down":
                     dispatcher.interrupt()
                     recorder.start()
                     beep("talk")

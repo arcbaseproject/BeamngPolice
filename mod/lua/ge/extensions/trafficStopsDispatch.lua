@@ -23,6 +23,7 @@ local pursuitDelay = {18, 28}        -- seconds between pursuit updates from AI 
 local pursuitSightDist = 150         -- meters, how close a unit must be to the suspect to call out updates
 
 local udp
+local pingTimer = 0
 local status = 'off duty'            -- off duty, available, busy
 local callTimer
 local call                           -- {id, type, age, hadStop}
@@ -549,6 +550,11 @@ end
 
 local function onUpdate(dtReal, dtSim)
   receive()
+  pingTimer = pingTimer - dtReal
+  if pingTimer <= 0 then
+    pingTimer = 1
+    send({type = 'ping'}) -- the helper goes quiet when these stop
+  end
   if backup then updateBackup(dtSim) end
   shotsTimer = math.max(0, shotsTimer - dtSim)
   updateChase(dtSim)

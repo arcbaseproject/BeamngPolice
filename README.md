@@ -114,3 +114,5 @@ game state. Google's free tier may use that data to improve its products. Voices
 ## License
 
 [MIT](LICENSE). The helper downloads its voices and packages separately, and those have their own licenses.
+
+The gunshot is from [The Free Firearm Sound Library](https://opengameart.org/content/the-free-firearm-sound-library) (CC0).
